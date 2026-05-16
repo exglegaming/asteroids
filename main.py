@@ -44,12 +44,12 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
-        
-        for shot in shots:
-            if asteroid.collides_with(shot):
-                log_event("asteroid_shot")
-                shot.kill()
-                asteroid.kill()
+
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.split()
 
         screen.fill("black")
 
@@ -58,7 +58,7 @@ def main():
 
         pygame.display.flip()
 
-        # limit framerate to 60 FPS
+        # limit the framerate to 60 FPS
         dt = clock.tick(60) / 1000
 
 
